@@ -4,7 +4,7 @@ Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_i
 Tags: short, link, bitly, url, shortener, social, media, twitter
 Requires at least: 2.8
 Tested up to: 2.9.2
-Stable tag: 0.1.0
+Stable tag: 0.1.4
 
 WP Bit.ly uses the Bit.ly API to generate short links for all of your posts and pages. Statistics are displayed for each link from the dashboard.
 
@@ -38,9 +38,9 @@ No, WP Bit.ly can do this for you automatically through the options page. Select
 
 WP Bit.ly validates all short links whenever you update a post, so if you change the permalink or location of the post, your old short link will be replaced with a new one.
 
-= Does WP Bit.ly conform to the [HTML/HTTP shortlink specification](http://purl.org/net/shortlink "HTML/HTTP shortlink specification")? =
+= Does WP Bit.ly conform to the HTML/HTTP shortlink specification? =
 
-Definitely. WP Bit.ly not only adds a `rel=` link to every pages header, but it also inserts the `Link:` specification into your pages HTTP headers.
+Definitely. WP Bit.ly not only adds a `rel=` link to every pages header, but it also inserts the `Link:` specification into your pages HTTP headers. The specification can be found [here](http://purl.org/net/shortlink "HTML/HTTP shortlink specification")
 
 = How do I include the short links using WordPress shortcode? =
 
