@@ -1,20 +1,19 @@
 === Plugin Name ===
 Contributors: mwaterous, chipbennett
-Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=9847234
 Tags: short, link, bitly, url, shortener, social, media, twitter
 Requires at least: 3.1
 Tested up to: 3.5
-Stable tag: 1.0
+Stable tag: 1.0.1
 
 WP Bit.ly uses the Bit.ly API to generate short links for all of your posts and pages. Statistics are displayed for each link from the dashboard.
 
 == Description ==
 
+UPDATE: This project is underway again and a new stable version tested for 3.8.1 will be available in the very near future.
+
 WP Bit.ly allows you to generate short links using the Bit.ly API for all of your blogs posts and pages.
 
 The generated short links can than be used by you, your visitors and a variety of other services that employ them. Using shortcode or PHP template tags, the short links can than be displayed directly on your pages so that people can use them for bookmarks, email, twitter, or other social media sites to link back to your pages.
-
-Future development will include the ability to use your own domain as the short link (http://yourdomain.com/bXhGjs).
 
 Features of the current version also include the generation of a new meta box on your posts that show you statistics about your link. In addition to a regular statistics plugin you can use this plugin to see who's clicking on your links!
 
@@ -62,6 +61,9 @@ If you are using WordPress 3.0 (remember to upgrade!) all you have to do is incl
 
 == Changelog ==
 
+= 1.0.1 = 
+* Bugfix
+ * Fixed bad settings page link in plugin row meta on Manage Plugins page
 = 1.0 =
 * Updated for WordPress 3.5
 * Rmoved all support for legacy backwards compatibility
@@ -85,5 +87,7 @@ If you are using WordPress 3.0 (remember to upgrade!) all you have to do is incl
 
 == Upgrade Notice ==
 
+= 1.0.1 =
+Bugfix. Fixed bad settings page link in plugin row meta on Manage Plugins page
 = 1.0 =
 Major update. Support for WordPress 3.5. Plugin settings moved to Settings -> Writing.
