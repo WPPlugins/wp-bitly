@@ -3,7 +3,7 @@ Contributors: delayedinsanity, chipbennett
 Tags: shortlink, short, link, bitly, url, shortener, social, media, twitter, share
 Requires at least: 3.8.1
 Tested up to: 3.8.3
-Stable tag: 2.2
+Stable tag: 2.2.1
 
 Use Bitly generated shortlinks for all your WordPress posts and pages, including custom post types.
 
