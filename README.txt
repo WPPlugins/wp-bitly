@@ -2,8 +2,8 @@
 Contributors: delayedinsanity, chipbennett
 Tags: shortlink, short, link, bitly, url, shortener, social, media, twitter, share
 Requires at least: 3.8.1
-Tested up to: 3.8.3
-Stable tag: 2.2.1
+Tested up to: 3.9
+Stable tag: 2.2.2
 
 Use Bitly generated shortlinks for all your WordPress posts and pages, including custom post types.
 
@@ -68,8 +68,9 @@ Sure can! Just use our handy dandy shortcode `[wpbitly]` and shazam! The shortco
 
 == Changelog ==
 
-= 2.2 =
+= 2.2.2 =
 * Replaced internal use of cURL with wp_remote_get
+* Fixed a bug where the OAuth token wouldn't update
 = 2.0 =
 * Updated for WordPress 3.8.1
 * Updated Bitly API to V3

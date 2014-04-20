@@ -183,17 +183,12 @@ class wpbitly_admin
 
         $wpbitly = wpbitly();
 
-        // Validate the OAuth token, but only if it's necessary.
-        if ( $input['oauth_token'] != $wpbitly->options['oauth_token'] )
-        { // Verify the provided OAuth Token
-            $input['oauth_token'] = wp_filter_nohtml_kses( $input['oauth_token'] );
+        $input['oauth_token'] = wp_filter_nohtml_kses( $input['oauth_token'] );
 
-            $url = sprintf( wpbitly_api( 'user/info' ), $input['oauth_token'] );
-            $response = wpbitly_get( $url );
+        $url = sprintf( wpbitly_api( 'user/info' ), $input['oauth_token'] );
+        $response = wpbitly_get( $url );
 
-            $input['authorized'] = ( isset( $response['data']['member_since'] ) ) ? true : false;
-
-        }
+        $input['authorized'] = ( isset( $response['data']['member_since'] ) ) ? true : false;
 
         // Nothing checked? Return an array.
         if ( !isset( $input['post_types'] ) )
