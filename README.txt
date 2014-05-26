@@ -1,31 +1,27 @@
 === Plugin Name ===
 Contributors: delayedinsanity, chipbennett
-Tags: shortlink, short, link, bitly, url, shortener, social, media, twitter, share
-Requires at least: 3.9
-Tested up to: 3.9
-Stable tag: 2.2.6
+Tags: shortlink, short, link, bitly, url, shortener, social, media, share, twitter, facebook
+Requires at least: 3.9.1
+Tested up to: 3.9.1
+Stable tag: 2.2.8
 
-Use Bitly generated shortlinks for all your WordPress posts and pages, including custom post types.
+Use Bitly generated shortlinks for all your WordPress posts and pages, custom post types or attachments.
 
 
 == Description ==
 
-WP Bitly is the easiest way to replace the internally generated WordPress shortlinks with Bitly generated shortlinks. Even [WPBeginner](http://www.wpbeginner.com/blueprint/wp-bitly/) uses it (this isn't an endorsement from them, I found the article almost by accident)!
+WP Bitly easily integrates with your WordPress site to replace the internally generated shortlinks with Bitly generated short urls. Read about WP Bitly on [WPBeginner](http://www.wpbeginner.com/blueprint/wp-bitly/).
 
-Provide WP Bitly with an authorization token (automatically generated for you by Bitly), tell it which post types you'd like to generate shortlinks for, and forget about it! WP Bitly does the rest for you.
+Provide the plugin with your Bitly authorization token, tell it which post types you'd like to generate shortlinks for, and WP Bitly will handle the rest.
 
 Shortlinks are a great way to quickly share posts on social media like Twitter, Instagram and Facebook. Just finished writing an amazing post and want to share that post with your friend? It's a lot easier to text message a shortlink than the entire address.
 
-WP Bitly also provides some insights (via a metabox on your edit post screen) as to how your link is being passed around, and who's clicking on it.
+WP Bitly also provides some insights (via a metabox on your edit post screen) as to how your link is being shared, and where it's being shared.
 
 = Coming Soon =
 
 * More feedback from Bitly on how your link is generating leads
 * Feature Requests are welcome via the [Support Forum](http://wordpress.org/support/plugin/wp-bitly)
-
-= This Plugin is GPL =
-
-*Someone out there is selling a plugin with the exact same name as WP Bitly. Just to be clear, it is not the same plugin. This plugin is open source and free, and will remain so forever.
 
 
 == Installation ==
@@ -68,6 +64,8 @@ Sure can! Just use our handy dandy shortcode `[wpbitly]` and shazam! The shortco
 
 == Changelog ==
 
+= 2.2.8 =
+* Added `post_link` and `post_type_link` filters to provide shortlinks to plugins that are calling `get_permalink` instead of `wp_get_shortlink`
 = 2.2.6 =
 * Fixed bug where shortlinks were generated for any post type regardless of setting
 * Added `save_post` back, further testing needed
