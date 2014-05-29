@@ -3,7 +3,7 @@ Contributors: delayedinsanity, chipbennett
 Tags: shortlink, short, link, bitly, url, shortener, social, media, share, twitter, facebook
 Requires at least: 3.9.1
 Tested up to: 3.9.1
-Stable tag: 2.2.8
+Stable tag: 2.2.9
 
 Use Bitly generated shortlinks for all your WordPress posts and pages, custom post types or attachments.
 
@@ -64,6 +64,8 @@ Sure can! Just use our handy dandy shortcode `[wpbitly]` and shazam! The shortco
 
 == Changelog ==
 
+= 2.2.9 =
+* Disabled previously added filters until they can be made user configurable on the dashboard
 = 2.2.8 =
 * Added `post_link` and `post_type_link` filters to provide shortlinks to plugins that are calling `get_permalink` instead of `wp_get_shortlink`
 = 2.2.6 =
