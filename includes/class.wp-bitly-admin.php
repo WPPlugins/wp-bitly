@@ -84,6 +84,7 @@ class WP_Bitly_Admin
         if ( $screen->base != 'plugins' )
             return;
 
+
         $prologue = __( 'WP Bit.Ly is almost ready!', 'wp-bitly' );
         $link = '<a href="options-writing.php">' . __( 'settings page', 'wp-bitly' ) . '</a>';
         $epilogue = sprintf( __( 'Please visit the %s to configure WP Bit.ly', 'wp-bitly' ), $link );
@@ -118,7 +119,9 @@ class WP_Bitly_Admin
         /**
          * @ignore
          */
-        function _f_settings_field_oauth() {
+        function _f_settings_field_oauth()
+        {
+
             $wpbitly = wpbitly();
 
             $url = apply_filters( 'wpbitly_oauth_url', 'https://bitly.com/a/wordpress_oauth_app' );
