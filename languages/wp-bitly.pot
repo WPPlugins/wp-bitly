@@ -1,107 +1,114 @@
-# Copyright (C) 2014 WP Bitly
-# This file is distributed under the same license as the WP Bitly package.
+#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Bitly 2.3.1\n"
-"Report-Msgid-Bugs-To: http://wordpress.org/tag/wp-bitly\n"
-"POT-Creation-Date: 2014-06-28 13:52:11+00:00\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: WP Bitly\n"
+"POT-Creation-Date: 2018-01-24 13:17-0700\n"
+"PO-Revision-Date: 2018-01-24 13:17-0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2014-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: Poedit 2.0.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: wp-bitly.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
 
-#: includes/class.wp-bitly-admin.php:80
+#: includes/class.wp-bitly-admin.php:93
+msgid "WP Bitly is almost ready!"
+msgstr ""
+
+#: includes/class.wp-bitly-admin.php:94
 msgid "settings page"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:82
-msgid "WP Bitly is almost ready! Please visit the %s to add your oauth token."
+#: includes/class.wp-bitly-admin.php:95
+#, php-format
+msgid "Please visit the %s to configure WP Bitly"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:104
+#: includes/class.wp-bitly-admin.php:118
+msgid "You will need a Bitly account to use this plugin."
+msgstr ""
+
+#: includes/class.wp-bitly-admin.php:122
 msgid "Bitly OAuth Token"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:105 includes/class.wp-bitly-admin.php:137
+#: includes/class.wp-bitly-admin.php:149
+msgid "Disconnect"
+msgstr ""
+
+#: includes/class.wp-bitly-admin.php:156
+msgid "Authorize"
+msgstr ""
+
+#: includes/class.wp-bitly-admin.php:164
 msgid "Post Types"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:106 includes/class.wp-bitly-admin.php:153
-msgid "Debug WP Bitly"
-msgstr ""
-
-#: includes/class.wp-bitly-admin.php:109
-msgid ""
-"You will need a Bitly account to use this plugin. Click the link below for "
-"your OAuth Token, and if necessary create a new account."
-msgstr ""
-
-#: includes/class.wp-bitly-admin.php:123
-msgid "Please provide your"
-msgstr ""
-
-#: includes/class.wp-bitly-admin.php:123
-msgid "OAuth Token"
-msgstr ""
-
-#: includes/class.wp-bitly-admin.php:143
+#: includes/class.wp-bitly-admin.php:179
 msgid "Automatically generate shortlinks for the selected post types."
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:154
+#: includes/class.wp-bitly-admin.php:194
 msgid "Let's debug!"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:155
+#: includes/class.wp-bitly-admin.php:194
 msgid ""
 "If you're having issues generating shortlinks, turn this on and create a "
-"thread in the "
+"thread in the"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:156
+#: includes/class.wp-bitly-admin.php:195
 msgid "WP Bitly support forums on WordPress.org"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:156
+#: includes/class.wp-bitly-admin.php:195
 msgid "support forums"
 msgstr ""
 
-#. #-#-#-#-#  plugin.pot (WP Bitly 2.3.1)  #-#-#-#-#
-#. Plugin Name of the plugin/theme
-#: includes/class.wp-bitly-admin.php:221
-msgid "WP Bitly"
-msgstr ""
-
-#: includes/class.wp-bitly-admin.php:252
+#: includes/class.wp-bitly-admin.php:290
 msgid "Bitly Statistics"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:256
+#: includes/class.wp-bitly-admin.php:294
 msgid "Global click through:"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:259
+#: includes/class.wp-bitly-admin.php:297
 msgid "Your link was shared on"
 msgstr ""
 
-#: includes/class.wp-bitly-admin.php:270
+#: includes/class.wp-bitly-admin.php:308
 msgid ""
-"There was a problem retrieving information about your link. There may not be "
+"There was a problem retrieving information about your link. There may be no "
 "statistics yet."
 msgstr ""
 
-#: includes/functions.php:53
+#: includes/functions.php:58
 msgid "WP Bitly Error: No such API endpoint."
 msgstr ""
 
-#: wp-bitly.php:41
+#: wp-bitly.php:36
+#, php-format
 msgid "WP Bitly Error: No such option %1$s"
 msgstr ""
 
 #: wp-bitly.php:227
 msgid "Settings"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "WP Bitly"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
@@ -110,13 +117,10 @@ msgstr ""
 
 #. Description of the plugin/theme
 msgid ""
-"WP Bitly can be used to generate shortlinks for your websites posts, pages, "
-"and custom post types. Extremely lightweight and easy to set up, give it "
-"your Bitly oAuth token and go!"
+"WP Bitly can be used to generate shortlinks for your website posts, pages, "
+"and custom post types. Extremely lightweight and easy to set up!"
 msgstr ""
 
 #. Author of the plugin/theme
-msgid ""
-"<a href=\"http://mark.watero.us/\">Mark Waterous</a> & <a href=\"http://www."
-"chipbennett.net/\">Chip Bennett</a>"
+msgid "<a href=\"https://temeritystudios.com/\">Temerity Studios</a>"
 msgstr ""
