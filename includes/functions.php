@@ -50,7 +50,8 @@ function wpbitly_api($api_call)
         'expand' => 'expand?access_token=%1$s&shortUrl=%2$s',
         'link/clicks' => 'link/clicks?access_token=%1$s&link=%2$s',
         'link/refer' => 'link/referring_domains?access_token=%1$s&link=%2$s',
-        'user/info' => 'user/info?access_token=%1$s'
+        'user/info' => 'user/info?access_token=%1$s',
+        'user/link_lookup' => 'user/link_lookup?access_token=%1$s&url=%2$s&link=%3$s'
     );
 
     if (!array_key_exists($api_call, $api_links)) {
@@ -76,6 +77,8 @@ function wpbitly_get($url)
     if (is_array($the) && '200' == $the['response']['code']) {
         return json_decode($the['body'], true);
     }
+
+    return false;
 }
 
 /**
@@ -83,10 +86,11 @@ function wpbitly_get($url)
  *
  * @since   0.1
  * @param   int $post_id Identifies the post being shortened
+ * @param   bool $bypass True bypasses the link expand API check
  * @return  bool|string  Returns the shortlink on success
  */
 
-function wpbitly_generate_shortlink($post_id)
+function wpbitly_generate_shortlink($post_id, $bypass = false)
 {
 
     $wpbitly = wpbitly();
@@ -107,13 +111,14 @@ function wpbitly_generate_shortlink($post_id)
     $shortlink = get_post_meta($post_id, '_wpbitly', true);
     $token = $wpbitly->getOption('oauth_token');
 
-    if (!empty($shortlink)) {
+    if (!empty($shortlink) && !$bypass) {
         $url = sprintf(wpbitly_api('expand'), $token, $shortlink);
         $response = wpbitly_get($url);
 
         wpbitly_debug_log($response, '/expand/');
 
-        if ($permalink == $response['data']['expand'][0]['long_url']) {
+        if (is_array($response) && $permalink == $response['data']['expand'][0]['long_url']) {
+            update_post_meta($post_id, '_wpbitly', $shortlink);
             return $shortlink;
         }
     }
@@ -128,7 +133,7 @@ function wpbitly_generate_shortlink($post_id)
         update_post_meta($post_id, '_wpbitly', $shortlink);
     }
 
-    return $shortlink;
+    return ($shortlink) ? $shortlink : false;
 }
 
 /**
@@ -143,6 +148,7 @@ function wpbitly_get_shortlink($original, $post_id)
 {
 
     $wpbitly = wpbitly();
+    $shortlink = false;
 
     // Avoid creating shortlinks during an autosave
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
@@ -156,13 +162,17 @@ function wpbitly_get_shortlink($original, $post_id)
 
     if (0 == $post_id) {
         $post = get_post();
-        $post_id = $post->ID;
+        if (is_object($post) && !empty($post->ID)) {
+            $post_id = $post->ID;
+        }
     }
 
-    $shortlink = get_post_meta($post_id, '_wpbitly', true);
+    if ($post_id) {
+        $shortlink = get_post_meta($post_id, '_wpbitly', true);
 
-    if (!$shortlink) {
-        $shortlink = wpbitly_generate_shortlink($post_id);
+        if (!$shortlink) {
+            $shortlink = wpbitly_generate_shortlink($post_id);
+        }
     }
 
     return ($shortlink) ? $shortlink : $original;
@@ -177,17 +187,23 @@ function wpbitly_get_shortlink($original, $post_id)
 function wpbitly_shortlink($atts = array())
 {
 
+    $output = '';
+
     $post = get_post();
+    $post_id = (is_object($post) && !empty($post->ID)) ? $post->ID : '';
 
     $defaults = array(
         'text' => '',
         'title' => '',
         'before' => '',
         'after' => '',
-        'post_id' => $post->ID // Use the current post by default
+        'post_id' => $post_id
     );
 
     extract(shortcode_atts($defaults, $atts));
+    if (!$post_id) {
+        return $output;
+    }
 
     $permalink = get_permalink($post_id);
     $shortlink = wpbitly_get_shortlink($permalink, $post_id);
@@ -202,10 +218,8 @@ function wpbitly_shortlink($atts = array())
         ));
     }
 
-    $output = '';
-
     if (!empty($shortlink)) {
-        $output = apply_filters('the_shortlink', '<a rel="shortlink" href="' . esc_url($shortlink) . '" title="' . $title . '">' . $text . '</a>', $shortlink, $text, $title);
+        $output = apply_filters('the_shortlink', sprintf('<a rel="shortlink" href="%s" title="%s">%s</a>', esc_url($shortlink), $title, $text), $shortlink, $text, $title);
         $output = $before . $output . $after;
     }
 
