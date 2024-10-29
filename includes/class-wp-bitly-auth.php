@@ -82,6 +82,14 @@ class Wp_Bitly_Auth {
     public function disconnect() 
     {
 
+        $wp_nonce = $_REQUEST['nonce'] ?? '';
+        $valid_nonce = wp_verify_nonce( $wp_nonce, 'bitly_disconnect' );
+        if( ! $valid_nonce )
+        {
+            $this->wp_bitly_logger->wpbitly_debug_log('', 'Disconnect (Ajax) Failed due to invalid nonce.');
+            wp_die( json_encode( ['status' => 'error', 'message' => 'Invalid Nonce.'] ) );
+        }
+
         $this->wp_bitly_logger->wpbitly_debug_log('', 'Disconnecting (Ajax)');
         $this->wp_bitly_options->set_option('oauth_token', '');
         $this->wp_bitly_options->set_option('oauth_login', '');

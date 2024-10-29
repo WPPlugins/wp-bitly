@@ -10,7 +10,7 @@
  * Plugin Name:       Bitly's Wordpress Plugin
  * Plugin URI:        https://wordpress.org/plugins/wp-bitly/
  * Description:       WP Bitly can be used to generate shortlinks for your website posts, pages, and custom post types. Extremely lightweight and easy to set up!
- * Version:           2.7.2
+ * Version:           2.7.3
  * Author:            Bitly
  * Author URI:        https://bitly.com/
  * License:           GPL-2.0+

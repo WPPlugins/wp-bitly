@@ -75,12 +75,14 @@ class Wp_Bitly_Settings {
             
             $request_uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
 
+            $wp_nonce = wp_create_nonce( 'bitly_disconnect' );
+
             $wp_bitly_auth = $args[0];
-            $disconnect_url = add_query_arg('disconnect', 'bitly', strtok($request_uri, '?'));
+            $disconnect_url = add_query_arg( ['disconnect' => 'bitly', 'nonce' => $wp_nonce], strtok($request_uri, '?'));
 
             if ($wp_bitly_auth->isAuthorized()) {
 
-                $output = sprintf('<a href="%s" id="disconnect_button" class="button button-danger confirm-disconnect">%s</a>', $disconnect_url, __('Disconnect', 'wp-bitly'));
+                $output = sprintf('<a href="%s" id="disconnect_button" data-wp_nonce="%s" class="button button-danger confirm-disconnect">%s</a>', esc_url($disconnect_url), $wp_nonce, __('Disconnect', 'wp-bitly'));
 
             } else {
 
