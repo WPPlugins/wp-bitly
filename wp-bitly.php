@@ -24,7 +24,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'WPBITLY_VERSION', '2.7.2' );
+define( 'WPBITLY_VERSION', '2.7.3' );
 
 
 define('WPBITLY_DIR', WP_PLUGIN_DIR . '/' . basename(dirname(__FILE__)));

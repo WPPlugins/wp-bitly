@@ -82,6 +82,13 @@ class Wp_Bitly_Auth {
     public function disconnect() 
     {
 
+        if( ! current_user_can( 'edit_posts' ) )
+        {
+            $this->wp_bitly_logger->wpbitly_debug_log('', 'Disconnect (Ajax) Failed due to insufficient permissions.');
+            wp_die( json_encode( ['status' => 'error', 'message' => 'Insufficient Permissions.'] ) );
+        }
+
+
         $wp_nonce = $_REQUEST['nonce'] ?? '';
         $valid_nonce = wp_verify_nonce( $wp_nonce, 'bitly_disconnect' );
         if( ! $valid_nonce )
