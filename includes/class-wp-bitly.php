@@ -69,7 +69,7 @@ class Wp_Bitly {
 		if ( defined( 'WPBITLY_VERSION' ) ) {
 			$this->version = WPBITLY_VERSION;
 		} else {
-			$this->version = '2.6.0';
+			$this->version = '2.8.1';
 		}
 		$this->plugin_name = 'wp-bitly';
 
