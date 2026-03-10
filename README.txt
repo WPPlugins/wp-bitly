@@ -1,6 +1,5 @@
 === Bitly's Wordpress Plugin ===
 Contributors: clint.s, Kelseystevensonbitly
-Donate link: https://watermelonwebworks.com
 Tags: shortlink, bitly, url, shortener, custom domain, social, media, twitter, facebook, share
 Requires at least: 5.0
 Tested up to: 6.7.2
