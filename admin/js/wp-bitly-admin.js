@@ -42,7 +42,7 @@ var windowFeatures = "menubar=0,location=0,resizable=yes,toolbar=0,scrollbars=ye
                 $( "#wpbitly_default_domain" ).html( options );
             });
         }
-        $( window ).load(function() {
+        $( window ).on( 'load', function() {
             $("#wpbitly_default_org").on('change',function(){
                 var curr_org = $(this).val();
                 change_group_options(curr_org);

@@ -1,9 +1,10 @@
 === Bitly's Wordpress Plugin ===
 Contributors: clint.s, Kelseystevensonbitly, muhammadfaizanhaidar
 Tags: shortlink, bitly, url, shortener, custom domain, social, media, twitter, facebook, share
-Requires at least: 5.0
-Tested up to: 6.7.2
-Stable tag: 2.8.1
+Requires at least: 6.0
+Tested up to: 7.1.4
+Requires PHP: 7.4
+Stable tag: 2.8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +55,15 @@ Click metrics for a short link will appear in the post’s or page’s settings.
 No. The first time a short link is requested for a particular post, the plugin will automatically generate one.
 
 == Changelog ==
+= 2.8.2 =
+* Tested with WordPress 7.1.4.
+* Fixed the Writing settings page stopping partway through rendering when Bitly returns no organizations.
+* Replaced jQuery `.load()` event shorthand (removed in jQuery 3) so the organization/group/domain selectors don't depend on jQuery Migrate.
+* Fixed a PHP 8.2 dynamic property deprecation in the admin class that also left admin script and style handles unprefixed.
+* Fixed a possible "Cannot redeclare function" fatal error in the stats metabox.
+* Fixed the "translation loading triggered too early" notice logged on every request since WordPress 6.7.
+* Raised minimum requirements to WordPress 6.0 and PHP 7.4.
+* Fixed PHP 8 TypeError in the editor metabox when Bitly click stats are missing, which blanked the block editor after Get Shortlink.
 = 2.8.1 =
 * Version 2.8.1 release.
 = 2.8.0 =

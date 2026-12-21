@@ -1,5 +1,5 @@
 # WordPress Bitly Integration Plugin #
-This plugin is used to integrate WordPress posts with [Bitly](https://bitly.com/) by generating a Bitly shortlink for selected post types. It has been tested up to WordPress version 6.7.2.
+This plugin is used to integrate WordPress posts with [Bitly](https://bitly.com/) by generating a Bitly shortlink for selected post types. It has been tested up to WordPress version 7.1.4.
 
 ##  Installation ##
 Note: you must have a Bitly account in order to use this plugin. Any level of account will work.

@@ -10,7 +10,9 @@
  * Plugin Name:       Bitly's WordPress Plugin
  * Plugin URI:        https://wordpress.org/plugins/wp-bitly/
  * Description:       WP Bitly can be used to generate shortlinks for your website posts, pages, and custom post types. Extremely lightweight and easy to set up!
- * Version:           2.8.1
+ * Version:           2.8.2
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
  * Author:            Bitly
  * Author URI:        https://bitly.com/
  * License:           GPL-2.0+
@@ -24,14 +26,14 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'WPBITLY_VERSION', '2.8.1' );
+define( 'WPBITLY_VERSION', '2.8.2' );
 
 
 define( 'WPBITLY_DIR', WP_PLUGIN_DIR . '/' . basename( __DIR__ ) );
 define( 'WPBITLY_URL', plugins_url() . '/' . basename( __DIR__ ) );
 
-// translators: %1$s is the option name that was not found.
-define( 'WPBITLY_ERROR', esc_attr__( 'WP Bitly Error: No such option %1$s', 'wp-bitly' ) );
+// Not translated here: translations must not load before `init` (WP 6.7+). Translated at the point of use.
+define( 'WPBITLY_ERROR', 'WP Bitly Error: No such option %1$s' );
 
 define( 'WPBITLY_OPTIONS', 'wpbitly-options' );
 define( 'WPBITLY_AUTHORIZED', 'wpbitly-authorized' );

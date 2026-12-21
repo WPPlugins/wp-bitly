@@ -76,7 +76,7 @@ class Wp_Bitly_Options {
 	 */
 	public function get_option( $option ) {
 		if ( ! isset( $this->options[ $option ] ) ) {
-			_doing_it_wrong( __FUNCTION__, sprintf( esc_attr( WPBITLY_ERROR ), ' ' . esc_attr( $option ) ), '2.6.0' );
+			_doing_it_wrong( __FUNCTION__, sprintf( /* translators: %1$s is the option name that was not found. */ esc_html__( 'WP Bitly Error: No such option %1$s', 'wp-bitly' ), ' ' . esc_html( $option ) ), '2.6.0' );
 			return null;
 		}
 
@@ -92,7 +92,7 @@ class Wp_Bitly_Options {
 	 */
 	public function set_option( $option, $value ) {
 		if ( ! isset( $this->options[ $option ] ) ) {
-			_doing_it_wrong( __FUNCTION__, sprintf( esc_attr( WPBITLY_ERROR ), ' ' . esc_attr( $option ) ), '2.6.0' );
+			_doing_it_wrong( __FUNCTION__, sprintf( /* translators: %1$s is the option name that was not found. */ esc_html__( 'WP Bitly Error: No such option %1$s', 'wp-bitly' ), ' ' . esc_html( $option ) ), '2.6.0' );
 			return;
 		}
 

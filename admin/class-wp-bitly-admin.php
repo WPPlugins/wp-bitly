@@ -76,8 +76,8 @@ class Wp_Bitly_Admin {
 	 * @param      string $version    The version of this plugin.
 	 */
 	public function __construct( $plugin_name, $version ) {
-		$this->$plugin_name = $plugin_name;
-		$this->version      = $version;
+		$this->plugin_name = $plugin_name;
+		$this->version     = $version;
 
 		$this->wp_bitly_auth      = new Wp_Bitly_Auth();
 		$this->wp_bitly_options   = new Wp_Bitly_Options();

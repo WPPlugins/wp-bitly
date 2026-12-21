@@ -341,7 +341,7 @@ class Wp_Bitly_Settings {
 			}
 			$output  = "<fieldset class = 'wpbitly_default_org_fieldset' $style ><legend class='screen-reader-text'><span>Default Domain</span></legend>";
 			$output .= "<select name='wpbitly-options[default_domain]' id='wpbitly_default_domain' >";
-			$output .= $wp_bitly_settings->get_domain_options( $current_default_group );
+			$output .= method_exists( $wp_bitly_settings, 'get_domain_options' ) ? $wp_bitly_settings->get_domain_options( $current_default_group ) : '';
 			$output .= '</select>';
 			$output .= '<p class="description">' . __( 'If you do not have any additional domains on your account, the default bit.ly domain will be the only option.', 'wp-bitly' ) . '</p>';
 			$output .= '</fieldset>';
@@ -436,34 +436,34 @@ class Wp_Bitly_Settings {
 	 */
 	public function get_org_options() {
 		$output                = '';
-		$token                 = $this->wp_bitly_options->get_option( 'oauth_token' );
-		$current_default_org   = $this->wp_bitly_options->get_option( 'default_org' );
-		$organization_url      = $this->wp_bitly_api->wpbitly_api( 'organizations' );
-		$organization_response = $this->wp_bitly_api->wpbitly_get( $organization_url, $token );
-
-		foreach ( (array) $organization_response['organizations'] as $org ) {
-			$guid = $org['guid'];
-			$name = $org['name'];
-
-			if ( $guid === $current_default_org ) {
-				$selected = 'selected';
-			} else {
-				$selected = '';
-			}
-			$output .= "<option value = '$guid' $selected >" . esc_html( $name ) . '</option>';
-		}
-		$allowed_html = array(
+		$allowed_html          = array(
 			'option' => array(
 				'value'    => array(),
 				'selected' => array(),
 			),
 		);
+		$token                 = $this->wp_bitly_options->get_option( 'oauth_token' );
+		$current_default_org   = $this->wp_bitly_options->get_option( 'default_org' );
+		$organization_url      = $this->wp_bitly_api->wpbitly_api( 'organizations' );
+		$organization_response = $this->wp_bitly_api->wpbitly_get( $organization_url, $token );
+		if ( isset( $organization_response['organizations'] ) ) {
+			foreach ( (array) $organization_response['organizations'] as $org ) {
+				$guid = $org['guid'];
+				$name = $org['name'];
+
+				if ( $guid === $current_default_org ) {
+					$selected = 'selected';
+				} else {
+					$selected = '';
+				}
+				$output .= "<option value = '$guid' $selected >" . esc_html( $name ) . '</option>';
+			}
+		}
 		if ( wp_doing_ajax() ) {
 			echo wp_kses( $output, $allowed_html );
-			die();
-		} else {
-			return $output;
+			wp_die();
 		}
+		return $output;
 	}
 
 
@@ -507,25 +507,31 @@ class Wp_Bitly_Settings {
 			// Get the first result for now.
 			$organization_url      = $this->wp_bitly_api->wpbitly_api( 'organizations' );
 			$organization_response = $this->wp_bitly_api->wpbitly_get( $organization_url, $this->wp_bitly_options->get_option( 'oauth_token' ) );
-			$current_org_guid      = $organization_response['organizations'][0]['guid'];
+			if ( isset( $organization_response['organizations'][0]['guid'] ) ) {
+				$current_org_guid = $organization_response['organizations'][0]['guid'];
+			} else {
+				$current_org_guid = '';
+			}
 		}
 		// Now with the organization guid, get the group.
 		$groups_url      = sprintf( $this->wp_bitly_api->wpbitly_api( 'groups' ) . '?organization_guid=%1$s', $current_org_guid );
 		$response_groups = $this->wp_bitly_api->wpbitly_get( $groups_url, $this->wp_bitly_options->get_option( 'oauth_token' ) );
 
-		if ( count( (array) $response_groups['groups'] ) > 1 ) {
+		if ( isset( $response_groups['groups'] ) && count( (array) $response_groups['groups'] ) > 1 ) {
 			$output .= "<option value=''>- select -</option>";
 		}
 
-		foreach ( (array) $response_groups['groups'] as $group ) {
-			$group_guid = $group['guid'];
-			$group_name = $group['name'];
-			if ( $current_default_group === $group_guid ) {
-				$selected = 'selected';
-			} else {
-				$selected = '';
+		foreach ( isset( $response_groups['groups'] ) ? (array) $response_groups['groups'] : array() as $group ) {
+			if ( isset( $group['guid'] ) && isset( $group['name'] ) ) {
+				$group_guid = $group['guid'];
+				$group_name = $group['name'];
+				if ( $current_default_group === $group_guid ) {
+					$selected = 'selected';
+				} else {
+					$selected = '';
+				}
+				$output .= "<option value='$group_guid' $selected >$group_name</option>";
 			}
-			$output .= "<option value='$group_guid' $selected >$group_name</option>";
 		}
 		$allowed_html = array(
 			'option' => array(
@@ -593,8 +599,11 @@ class Wp_Bitly_Settings {
 		$group_url      = $this->wp_bitly_api->wpbitly_api( 'groups' ) . '/' . $group_id;
 		$response_group = $this->wp_bitly_api->wpbitly_get( $group_url, $this->wp_bitly_options->get_option( 'oauth_token' ) );
 		$output         = "<option value='bit.ly'>bit.ly</option>";
-		if ( count( (array) $response_group['bsds'] ) > 0 ) {
-			foreach ( $response_group['bsds'] as $domain ) {
+		$bsds           = ( is_array( $response_group ) && isset( $response_group['bsds'] ) && is_array( $response_group['bsds'] ) )
+			? $response_group['bsds']
+			: array();
+		if ( count( $bsds ) > 0 ) {
+			foreach ( $bsds as $domain ) {
 				if ( $current_default_domain === $domain ) {
 					$selected = 'selected';
 				} else {
